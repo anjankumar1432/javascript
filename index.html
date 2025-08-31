@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task List with Delete</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <input type="text" id="itemInput" placeholder="Enter a task or item" />
+  <button id="addBtn">Add Item</button>
+  <ul id="itemList"></ul>
+  <script>
+    document.getElementById('addBtn').addEventListener('click', addItem);
+    function addItem() {
+      const input = document.getElementById('itemInput');
+      const text = input.value.trim();
+      if (text === '') {
+        alert('Please enter some text');
+        return;
+      }
+      const ul = document.getElementById('itemList');
+      const li = document.createElement('li');
+      li.textContent = text;
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.className = 'delete-btn';
+      deleteBtn.onclick = function () {
+        ul.removeChild(li);
+      };
+      li.appendChild(deleteBtn);
+      ul.appendChild(li);
+      input.value = '';
+    }
+  </script>
+
+</body>
+</html>
